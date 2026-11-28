@@ -88,6 +88,17 @@ def create_application() -> FastAPI:
     # Routers
     app.include_router(api_router, prefix="/api/v1")
 
+    # Root endpoint
+    @app.get("/", tags=["System"])
+    async def root() -> dict:
+        return {
+            "name": "AIRGUARD API",
+            "version": "1.0.0",
+            "status": "online",
+            "health": "/health",
+            "docs": "/api/docs",
+        }
+
     # Health endpoints
     @app.get("/health", tags=["System"])
     async def health_check() -> dict:
