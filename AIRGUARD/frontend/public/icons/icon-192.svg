@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="36" fill="#0f172a"/>
+  <!-- Outer glowing shield -->
+  <path d="M96 28 L148 52 L148 100 C148 132 124 156 96 168 C68 156 44 132 44 100 L44 52 Z"
+        fill="#14532d" stroke="#22c55e" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Leaf core -->
+  <path d="M96 64 C108 64 120 76 120 94 C120 106 111 115 99 118 L96 118 L96 94 C96 82 87 73 78 73 C81 67 87 64 96 64 Z"
+        fill="#22c55e"/>
+  <path d="M96 118 C84 118 72 109 72 94 C72 82 81 73 93 70 L96 70 L96 94 C96 106 105 115 114 115 C111 116.5 105 118 96 118 Z"
+        fill="#16a34a"/>
+  <!-- Wave indicator -->
+  <path d="M72 142 Q84 136 96 142 Q108 148 120 142" stroke="#86efac" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

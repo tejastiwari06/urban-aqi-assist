@@ -1,0 +1,94 @@
+# =============================================================================
+# AIRGUARD — Render.com Blueprint
+# https://render.com/docs/blueprint-spec
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # FastAPI Backend — Web Service
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: airguard-api
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false  # Paste your Neon PostgreSQL URL: postgresql+asyncpg://...
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: FRONTEND_URL
+        sync: false  # Will be: https://airguard-frontend.onrender.com
+      - key: BACKEND_PUBLIC_URL
+        sync: false  # Will be: https://airguard-api.onrender.com
+      - key: LOG_LEVEL
+        value: INFO
+      # Email Alerts (Gmail SMTP)
+      - key: EMAIL_PROVIDER
+        value: smtp
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false  # e.g. sunmoon.india@gmail.com
+      - key: SMTP_PASSWORD
+        sync: false  # Gmail App Password (16 chars)
+      - key: EMAIL_FROM
+        sync: false  # e.g. sunmoon.india@gmail.com
+      - key: EMAIL_FROM_NAME
+        value: AIRGUARD
+      # Monitoring & Cache Defaults
+      - key: MONITORING_DEFAULT_INTERVAL
+        value: "60"
+      - key: ALERT_COOLDOWN_MINUTES
+        value: "15"
+      - key: AIR_QUALITY_CACHE_TTL
+        value: "1800"
+      - key: OTP_EXPIRY_SECONDS
+        value: "600"
+      - key: OTP_RESEND_COOLDOWN_SECONDS
+        value: "60"
+
+  # ---------------------------------------------------------------------------
+  # Frontend Static Site — Vite + React 18 PWA
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: airguard-frontend
+    runtime: static
+    region: oregon
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: geolocation=(self), camera=(), microphone=()
+    routes:
+      # SPA fallback — serve index.html for all client-side routes
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false  # Set to: https://airguard-api.onrender.com

@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-border: rgba(255,255,255,0.08);
+    --color-brand: #22c55e;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy-900 text-slate-100 font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+
+  /* Focus visible outline */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-navy-900;
+  }
+
+  /* Leaflet map dark mode */
+  .leaflet-container {
+    @apply bg-navy-800 rounded-xl;
+    font-family: inherit !important;
+  }
+
+  .leaflet-popup-content-wrapper {
+    @apply bg-navy-800 text-slate-100 border border-white/10 shadow-glass;
+    border-radius: 12px !important;
+  }
+
+  .leaflet-popup-tip {
+    @apply bg-navy-800;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-navy-800/80 backdrop-blur-sm border border-white/[0.08] rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 active:bg-brand-700 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200 disabled:opacity-50
+           disabled:cursor-not-allowed focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
+           focus:ring-offset-navy-900;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium
+           px-6 py-3 rounded-xl transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 font-medium
+           px-6 py-3 rounded-xl transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-slate-100
+           placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50
+           focus:border-brand-500/50 transition-all duration-200;
+  }
+
+  .input-label {
+    @apply block text-sm font-medium text-slate-400 mb-1.5;
+  }
+
+  .error-text {
+    @apply text-red-400 text-sm mt-1;
+  }
+
+  .aqi-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-white/5 rounded-lg;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-100
+           hover:bg-white/5 transition-all duration-200 font-medium;
+  }
+
+  .nav-link-active {
+    @apply text-brand-400 bg-brand-500/10;
+  }
+
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-2;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent;
+  }
+
+  .border-gradient {
+    background: linear-gradient(135deg, rgba(34,197,94,0.3) 0%, transparent 100%);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar { display: none; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* AQI gauge animation */
+@keyframes gauge-fill {
+  from { stroke-dashoffset: var(--gauge-max); }
+  to { stroke-dashoffset: var(--gauge-offset); }
+}
+
+.gauge-arc {
+  animation: gauge-fill 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}

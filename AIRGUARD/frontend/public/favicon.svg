@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <!-- Shield body -->
+  <path d="M32 10 L50 18 L50 34 C50 44 42 52 32 56 C22 52 14 44 14 34 L14 18 Z"
+        fill="#166534" stroke="#22c55e" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Leaf shape -->
+  <path d="M32 22 C36 22 40 26 40 32 C40 36 37 39 33 40 L32 40 L32 32 C32 28 29 25 26 25 C27 23 29 22 32 22 Z"
+        fill="#22c55e" opacity="0.9"/>
+  <path d="M32 40 C28 40 24 37 24 32 C24 28 27 25 31 24 L32 24 L32 32 C32 36 35 39 38 39 C37 39.5 35 40 32 40 Z"
+        fill="#16a34a" opacity="0.9"/>
+  <!-- Air quality waves -->
+  <path d="M24 48 Q28 46 32 48 Q36 50 40 48" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>
