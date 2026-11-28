@@ -61,12 +61,11 @@ services:
 
   # ---------------------------------------------------------------------------
   # Frontend Static Site — Vite + React 18 PWA
+  # Note: Static sites are deployed to Render's Global CDN (no region/plan needed)
   # ---------------------------------------------------------------------------
   - type: web
     name: airguard-frontend
     runtime: static
-    region: oregon
-    plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
