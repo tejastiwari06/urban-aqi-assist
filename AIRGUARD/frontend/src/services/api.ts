@@ -182,6 +182,10 @@ export const settingsApi = {
 // Error extraction helper
 export function extractApiError(error: unknown): string {
   if (error instanceof AxiosError) {
+    if (error.code === 'ERR_NETWORK' || error.message === 'Network Error') {
+      const target = error.config?.baseURL ? `${error.config.baseURL}${error.config.url || ''}` : `${BASE_URL}/api/v1`
+      return `Cannot reach server at ${target}. Please verify your Render Backend URL.`
+    }
     return error.response?.data?.detail || error.response?.data?.error || error.message
   }
   return 'An unexpected error occurred'
