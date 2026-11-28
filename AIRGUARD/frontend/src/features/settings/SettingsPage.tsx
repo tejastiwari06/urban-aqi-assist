@@ -280,8 +280,8 @@ export default function SettingsPage() {
             <div className="flex items-center gap-2">
               <input type="email" className="input-field" value={user?.email || ''} readOnly disabled />
               {user?.is_email_verified
-                ? <CheckCircle className="w-5 h-5 text-brand-400 flex-shrink-0" title="Verified" />
-                : <XCircle className="w-5 h-5 text-red-400 flex-shrink-0" title="Unverified" />}
+                ? <span title="Verified"><CheckCircle className="w-5 h-5 text-brand-400 flex-shrink-0" /></span>
+                : <span title="Unverified"><XCircle className="w-5 h-5 text-red-400 flex-shrink-0" /></span>}
             </div>
           </div>
           <div>
@@ -289,8 +289,8 @@ export default function SettingsPage() {
             <div className="flex items-center gap-2">
               <input type="tel" className="input-field" value={user?.phone || 'Not set'} readOnly disabled />
               {user?.is_phone_verified
-                ? <CheckCircle className="w-5 h-5 text-brand-400 flex-shrink-0" title="Verified" />
-                : <XCircle className="w-5 h-5 text-red-400 flex-shrink-0" title="Unverified" />}
+                ? <span title="Verified"><CheckCircle className="w-5 h-5 text-brand-400 flex-shrink-0" /></span>
+                : <span title="Unverified"><XCircle className="w-5 h-5 text-red-400 flex-shrink-0" /></span>}
             </div>
           </div>
           <button type="submit" disabled={profileSaving} className="btn-primary py-2.5 px-6 text-sm flex items-center gap-2">

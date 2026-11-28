@@ -26,7 +26,7 @@ import { locationsApi, airQualityApi } from '@/services/api'
 import type { SavedLocation, AQIHistory } from '@/types'
 import { getAQICategory } from '@/types'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { AQIBadge } from '@/components/ui/AQIBadge'
+import AQIBadge from '@/components/ui/AQIBadge'
 
 type TimeRange = '24h' | '7d' | '30d'
 

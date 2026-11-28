@@ -92,6 +92,10 @@ export interface HistoryResponse {
   note?: string
 }
 
+export type SavedLocation = LocationResponse
+export type AQIHistory = HistoricalPoint
+
+
 export interface LocationResponse {
   id: string
   name: string
