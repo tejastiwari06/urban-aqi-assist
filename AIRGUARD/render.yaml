@@ -27,11 +27,11 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ALLOWED_ORIGINS
-        value: "*"
+        value: "https://airguard-frontend.onrender.com,http://localhost:5173"
       - key: FRONTEND_URL
-        sync: false  # Will be: https://airguard-frontend.onrender.com
+        value: https://airguard-frontend.onrender.com
       - key: BACKEND_PUBLIC_URL
-        sync: false  # Will be: https://airguard-api.onrender.com
+        value: https://airguard-api.onrender.com
       - key: LOG_LEVEL
         value: INFO
       # Email Alerts (Gmail SMTP)
@@ -92,4 +92,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        sync: false  # Set to: https://airguard-api.onrender.com
+        value: https://airguard-api.onrender.com
