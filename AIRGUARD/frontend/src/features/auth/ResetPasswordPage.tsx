@@ -49,16 +49,16 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-navy-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-navy-950 flex items-center justify-center px-3 sm:px-4 py-8 sm:py-16">
       <div className="w-full max-w-sm">
-        <Link to="/" className="flex items-center gap-2 mb-10 w-fit">
+        <Link to="/" className="flex items-center gap-2 mb-8 sm:mb-10 w-fit">
           <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center">
             <Leaf className="w-4 h-4 text-white" strokeWidth={2.5} />
           </div>
           <span className="text-lg font-bold">AIRGUARD</span>
         </Link>
 
-        <div className="glass-card p-8">
+        <div className="glass-card p-5 sm:p-8">
           <div className="text-center mb-8">
             <div className="w-14 h-14 bg-brand-500/10 border border-brand-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <Lock className="w-7 h-7 text-brand-400" />

@@ -52,18 +52,18 @@ function LoginPage() {
   return (
     <div className="min-h-screen bg-navy-950 flex">
       {/* Left panel: form */}
-      <div className="flex-1 flex items-center justify-center px-4 py-16">
+      <div className="flex-1 flex items-center justify-center px-4 py-8 sm:py-16">
         <div className="w-full max-w-sm">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 mb-10 w-fit">
+          <Link to="/" className="flex items-center gap-2 mb-8 sm:mb-10 w-fit">
             <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center">
               <Leaf className="w-4 h-4 text-white" strokeWidth={2.5} />
             </div>
             <span className="text-lg font-bold">AIRGUARD</span>
           </Link>
 
-          <h1 className="text-2xl font-bold text-white mb-1">Welcome back</h1>
-          <p className="text-slate-400 mb-8">Sign in to your account</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-white mb-1">Welcome back</h1>
+          <p className="text-slate-400 text-sm mb-6 sm:mb-8">Sign in to your account</p>
 
           {apiError && (
             <div

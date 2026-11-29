@@ -55,17 +55,17 @@ function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-navy-950 flex items-center justify-center px-4 py-16">
+    <div className="min-h-screen bg-navy-950 flex items-center justify-center px-3 sm:px-4 py-8 sm:py-16">
       <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center gap-2 mb-10 w-fit">
+        <Link to="/" className="flex items-center gap-2 mb-8 sm:mb-10 w-fit">
           <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center">
             <Leaf className="w-4 h-4 text-white" strokeWidth={2.5} />
           </div>
           <span className="text-lg font-bold">AIRGUARD</span>
         </Link>
 
-        <h1 className="text-2xl font-bold text-white mb-1">Create your account</h1>
-        <p className="text-slate-400 mb-8">Start monitoring air quality today</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-white mb-1">Create your account</h1>
+        <p className="text-slate-400 text-sm mb-6 sm:mb-8">Start monitoring air quality today</p>
 
         {apiError && (
           <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl mb-6" role="alert">
@@ -74,7 +74,7 @@ function RegisterPage() {
           </div>
         )}
 
-        <div className="glass-card p-6">
+        <div className="glass-card p-4 sm:p-6">
           <div className="flex items-start gap-2 p-3 bg-brand-500/10 border border-brand-500/20 rounded-lg mb-6 text-xs text-brand-300">
             <Info className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-brand-400" />
             <span>Your email address will be verified with a secure 6-digit one-time code.</span>

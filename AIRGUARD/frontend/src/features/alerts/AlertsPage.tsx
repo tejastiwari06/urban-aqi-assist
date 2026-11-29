@@ -30,13 +30,13 @@ function AlertCard({ alert }: { alert: AlertEvent }) {
 
   return (
     <div className={clsx(
-      'glass-card p-5 border-l-4 hover:border-l-brand-500/50 transition-colors',
+      'glass-card p-4 sm:p-5 border-l-4 hover:border-l-brand-500/50 transition-colors',
       alert.event_type === 'threshold_crossed' && 'border-l-red-500/50',
       alert.event_type === 'escalation' && 'border-l-orange-500/50',
       alert.event_type === 'improvement' && 'border-l-brand-500/50',
       alert.event_type === 'test' && 'border-l-blue-500/50',
     )}>
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
         <div className="flex items-start gap-3 min-w-0">
           <div className="mt-0.5 flex-shrink-0">
             {eventIcons[alert.event_type] || <Bell className="w-4 h-4 text-slate-400" />}
@@ -54,7 +54,7 @@ function AlertCard({ alert }: { alert: AlertEvent }) {
                 />
               )}
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-400 mt-1 truncate">
               {alert.location_name || 'Unknown location'}
             </p>
             {alert.aqi_value != null && (
@@ -65,23 +65,23 @@ function AlertCard({ alert }: { alert: AlertEvent }) {
             )}
           </div>
         </div>
-        <div className="text-right flex-shrink-0">
-          <p className="text-xs text-slate-500">
-            {formatDistanceToNow(new Date(alert.created_at))} ago
-          </p>
-          <p className="text-xs text-slate-600 mt-0.5">
-            {format(new Date(alert.created_at), 'dd MMM, HH:mm')}
-          </p>
+        <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-1 pt-2 sm:pt-0 border-t border-white/[0.04] sm:border-t-0 text-xs text-slate-500 flex-shrink-0">
+          <div>
+            <span>{formatDistanceToNow(new Date(alert.created_at))} ago</span>
+            <span className="hidden sm:block text-slate-600 mt-0.5">
+              {format(new Date(alert.created_at), 'dd MMM, HH:mm')}
+            </span>
+          </div>
           {/* Notification channels */}
-          <div className="flex items-center gap-1.5 mt-2 justify-end">
+          <div className="flex items-center gap-1.5 justify-end">
             {alert.channels_notified.includes('email') && (
               <div className="flex items-center gap-1 bg-emerald-500/10 text-emerald-400 text-xs px-2.5 py-0.5 rounded-full border border-emerald-500/20 font-medium">
                 <Mail className="w-3 h-3" />
-                Email Delivered
+                <span>Email Delivered</span>
               </div>
             )}
             {alert.channels_notified.length === 0 && (
-              <div className="text-xs text-slate-500">Logged in system</div>
+              <div className="text-xs text-slate-500">Logged</div>
             )}
           </div>
         </div>
@@ -122,26 +122,26 @@ export default function AlertsPage() {
   const totalPages = data ? Math.ceil(data.total / 20) : 0
 
   return (
-    <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-6 animate-fade-in">
+    <div className="p-3 sm:p-4 md:p-6 max-w-4xl mx-auto space-y-4 sm:space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Bell className="w-6 h-6 text-brand-400" />
+          <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+            <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-brand-400" />
             Alert Center
           </h1>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-slate-400 text-xs sm:text-sm mt-0.5 sm:mt-1">
             Real-time threshold breaches and email delivery history
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <button
             onClick={handleTestAlert}
             disabled={sendingTest}
-            className="btn-primary text-sm py-2 px-4 flex items-center gap-1.5"
+            className="btn-primary text-xs sm:text-sm py-2 px-3 sm:px-4 flex items-center justify-center gap-1.5 w-full sm:w-auto"
           >
             <Send className="w-3.5 h-3.5" />
-            {sendingTest ? 'Sending Test…' : 'Send Test Alert Email'}
+            <span>{sendingTest ? 'Sending Test…' : 'Send Test Alert Email'}</span>
           </button>
         </div>
       </div>

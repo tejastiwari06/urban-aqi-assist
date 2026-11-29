@@ -84,14 +84,14 @@ function PollutantCard({ display_name, value, unit, sub_index }: {
   display_name: string; value: number; unit: string; sub_index?: number
 }) {
   return (
-    <div className="glass-card p-4">
-      <div className="text-xs text-slate-500 mb-1">{display_name}</div>
-      <div className="text-xl font-bold text-white">
-        {value.toFixed(1)}
-        <span className="text-xs text-slate-500 ml-1 font-normal">{unit}</span>
+    <div className="glass-card p-3 sm:p-4 rounded-xl sm:rounded-2xl transition-all hover:bg-white/[0.04]">
+      <div className="text-[11px] sm:text-xs text-slate-400 mb-1 truncate">{display_name}</div>
+      <div className="text-lg sm:text-xl md:text-2xl font-bold text-white tracking-tight flex items-baseline flex-wrap">
+        <span>{value.toFixed(1)}</span>
+        <span className="text-[10px] sm:text-xs text-slate-400 ml-1 font-normal">{unit}</span>
       </div>
       {sub_index != null && (
-        <div className="text-xs text-slate-600 mt-0.5">Sub-index: {sub_index}</div>
+        <div className="text-[10px] sm:text-xs text-slate-500 mt-1 truncate">Sub-index: {sub_index}</div>
       )}
     </div>
   )
@@ -270,30 +270,30 @@ function DashboardPage() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
+    <div className="p-3 sm:p-4 md:p-6 max-w-7xl mx-auto space-y-4 sm:space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
             Good {new Date().getHours() < 12 ? 'Morning' : new Date().getHours() < 17 ? 'Afternoon' : 'Evening'},{' '}
             {user?.full_name.split(' ')[0]}! 🌿
           </h1>
-          <div className="flex items-center gap-2 text-slate-400 text-sm mt-1">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>{location?.name || 'Loading location…'}</span>
+          <div className="flex items-center gap-1.5 sm:gap-2 text-slate-400 text-xs sm:text-sm mt-1 flex-wrap">
+            <MapPin className="w-3.5 h-3.5 text-brand-400 flex-shrink-0" />
+            <span className="truncate max-w-[240px] sm:max-w-none">{location?.name || 'Loading location…'}</span>
             {location?.source === 'gps' && (
-              <span className="text-xs bg-brand-500/10 text-brand-400 px-2 py-0.5 rounded-full">GPS</span>
+              <span className="text-[10px] sm:text-xs bg-brand-500/10 text-brand-400 px-2 py-0.5 rounded-full font-medium">GPS</span>
             )}
           </div>
         </div>
         <button
           onClick={() => { refetchAqi(); toast.success('Refreshing data…') }}
           disabled={aqiLoading}
-          className="flex items-center gap-2 btn-secondary text-sm py-2 px-3"
+          className="self-start sm:self-auto flex items-center gap-1.5 sm:gap-2 btn-secondary text-xs sm:text-sm py-1.5 sm:py-2 px-3"
           aria-label="Refresh air quality data"
         >
-          <RefreshCw className={clsx('w-4 h-4', aqiLoading && 'animate-spin')} />
-          <span className="hidden sm:inline">Refresh</span>
+          <RefreshCw className={clsx('w-3.5 h-3.5 sm:w-4 sm:h-4', aqiLoading && 'animate-spin')} />
+          <span>Refresh</span>
         </button>
       </div>
 
@@ -338,10 +338,10 @@ function DashboardPage() {
       ) : (
         <>
           {/* Main AQI card */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
             {/* AQI Gauge */}
-            <div className="glass-card p-6 flex flex-col items-center md:col-span-1">
-              <div className="text-sm font-medium text-slate-400 mb-4">
+            <div className="glass-card p-4 sm:p-6 flex flex-col items-center lg:col-span-1">
+              <div className="text-xs sm:text-sm font-medium text-slate-400 mb-3 sm:mb-4">
                 {aqi?.aqi_index_system || 'Air Quality Index'}
               </div>
               <AQIGauge
@@ -351,20 +351,20 @@ function DashboardPage() {
                 size="lg"
               />
               {aqi && (
-                <div className="mt-4 w-full space-y-1 text-xs text-slate-500">
+                <div className="mt-4 w-full space-y-1.5 text-xs text-slate-500 border-t border-white/[0.04] pt-3">
                   <div className="flex items-center justify-between">
                     <span>Provider</span>
-                    <span className="text-slate-400 capitalize">
+                    <span className="text-slate-300 font-medium capitalize">
                       {aqi.provider === 'open_meteo' ? 'Open-Meteo (Model)' : aqi.provider}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>Measurement type</span>
-                    <span className="text-slate-400 capitalize">{aqi.provider_measurement_type}</span>
+                    <span>Measurement</span>
+                    <span className="text-slate-300 capitalize">{aqi.provider_measurement_type}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span>Measured at</span>
-                    <span className="text-slate-400">
+                    <span className="text-slate-300">
                       {format(new Date(aqi.measurement_time), 'HH:mm, dd MMM')}
                     </span>
                   </div>
@@ -390,12 +390,12 @@ function DashboardPage() {
             </div>
 
             {/* Pollutants */}
-            <div className="md:col-span-2 space-y-4">
-              <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">
+            <div className="lg:col-span-2 space-y-4">
+              <h2 className="text-xs sm:text-sm font-semibold text-slate-400 uppercase tracking-wider">
                 Pollutant Levels
               </h2>
               {aqi?.pollutants && aqi.pollutants.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                   {aqi.pollutants.map(p => (
                     <PollutantCard key={p.pollutant} {...p} />
                   ))}
@@ -408,21 +408,23 @@ function DashboardPage() {
 
               {/* Health advisory */}
               {healthAdvice.length > 0 && (
-                <div className="glass-card p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Shield className="w-4 h-4 text-brand-400" />
-                    <span className="text-sm font-semibold text-white">Health Advisory</span>
+                <div className="glass-card p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-2">
+                      <Shield className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                      <span className="text-sm font-semibold text-white">Health Advisory</span>
+                    </div>
                     {category && <AQIBadge category={category} aqi={aqi?.aqi_value} system={aqi?.aqi_index_system} size="sm" />}
                   </div>
                   <ul className="space-y-1.5">
                     {healthAdvice.map((tip, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-slate-300">
+                      <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
                         <span className="text-brand-500 mt-0.5 flex-shrink-0">•</span>
-                        {tip}
+                        <span>{tip}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-xs text-slate-600 mt-3">
+                  <p className="text-[11px] sm:text-xs text-slate-500 mt-3 pt-2 border-t border-white/[0.04]">
                     Not medical advice. Consult a healthcare provider for personal health concerns.
                   </p>
                 </div>
@@ -431,16 +433,16 @@ function DashboardPage() {
           </div>
 
           {/* 24h Forecast Trend */}
-          <div className="glass-card p-6 min-w-0 overflow-hidden">
-            <div className="flex items-center justify-between mb-6">
+          <div className="glass-card p-4 sm:p-6 min-w-0 overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-6">
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-brand-400" />
-                <h2 className="font-semibold text-white">24h AQI Forecast</h2>
+                <TrendingUp className="w-4 h-4 text-brand-400 flex-shrink-0" />
+                <h2 className="font-semibold text-white text-sm sm:text-base">24h AQI Forecast</h2>
               </div>
               {forecastData?.is_model_based && (
-                <div className="flex items-center gap-1.5 text-xs text-amber-400/70 bg-amber-500/5 px-2.5 py-1 rounded-full border border-amber-500/10">
-                  <Info className="w-3 h-3" />
-                  Model-based forecast, not station observation
+                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-amber-400/80 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20 w-fit">
+                  <Info className="w-3 h-3 flex-shrink-0" />
+                  <span>Model-based estimates</span>
                 </div>
               )}
             </div>
@@ -485,10 +487,10 @@ function DashboardPage() {
 
           {/* Monitoring status */}
           {monitoringStatus && (
-            <div className="glass-card p-5 flex items-center justify-between gap-4">
+            <div className="glass-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3">
                 <div className={clsx(
-                  'w-8 h-8 rounded-lg flex items-center justify-center',
+                  'w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0',
                   monitoringStatus.is_enabled
                     ? 'bg-brand-500/10'
                     : 'bg-white/5'
@@ -496,10 +498,10 @@ function DashboardPage() {
                   <Activity className={clsx('w-4 h-4', monitoringStatus.is_enabled ? 'text-brand-400' : 'text-slate-500')} />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-white">
-                    Server-side Monitoring
+                  <p className="text-sm font-medium text-white flex items-center flex-wrap gap-2">
+                    <span>Server-side Monitoring</span>
                     <span className={clsx(
-                      'ml-2 text-xs px-2 py-0.5 rounded-full',
+                      'text-xs px-2 py-0.5 rounded-full font-medium',
                       monitoringStatus.is_enabled
                         ? 'bg-brand-500/10 text-brand-400'
                         : 'bg-white/5 text-slate-500'
@@ -514,7 +516,7 @@ function DashboardPage() {
                   )}
                 </div>
               </div>
-              <div className="text-right text-xs text-slate-500">
+              <div className="flex sm:flex-col items-center sm:items-end justify-between text-xs text-slate-500 pt-2 sm:pt-0 border-t border-white/[0.04] sm:border-t-0">
                 <div>Threshold: AQI ≥ {monitoringStatus.aqi_threshold}</div>
                 <div>Every {monitoringStatus.interval_minutes} min</div>
               </div>

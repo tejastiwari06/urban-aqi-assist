@@ -235,29 +235,29 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-3xl mx-auto space-y-8 animate-fade-in">
+    <div className="p-3 sm:p-4 md:p-6 max-w-3xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-          <Settings className="w-6 h-6 text-brand-400" />
+        <h1 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+          <Settings className="w-5 h-5 sm:w-6 sm:h-6 text-brand-400" />
           Settings
         </h1>
-        <p className="text-slate-400 text-sm mt-1">Manage your account and notification preferences</p>
+        <p className="text-slate-400 text-xs sm:text-sm mt-1">Manage your account and notification preferences</p>
       </div>
 
       {/* Provider status */}
-      <div className="glass-card p-5">
-        <h2 className="font-semibold text-white mb-4 flex items-center gap-2">
+      <div className="glass-card p-4 sm:p-5">
+        <h2 className="text-sm sm:text-base font-semibold text-white mb-3 sm:mb-4 flex items-center gap-2">
           <Info className="w-4 h-4 text-brand-400" />
           Provider Configuration Status
         </h2>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <StatusBadge ok={settings?.email_configured} label="Email Provider" />
           <StatusBadge ok={settings?.sms_configured} label="SMS Provider" />
           <StatusBadge ok={settings?.google_air_quality_configured} label="Google Air Quality API" />
         </div>
         {(!settings?.email_configured || !settings?.sms_configured || !settings?.google_air_quality_configured) && (
-          <p className="text-xs text-slate-500 mt-3">
+          <p className="text-xs text-slate-500 mt-3 leading-relaxed">
             Unconfigured providers require server-side environment variables.
             See deployment documentation for setup instructions.
           </p>
@@ -265,8 +265,8 @@ export default function SettingsPage() {
       </div>
 
       {/* Profile */}
-      <div className="glass-card p-5">
-        <h2 className="font-semibold text-white mb-4 flex items-center gap-2">
+      <div className="glass-card p-4 sm:p-5">
+        <h2 className="text-sm sm:text-base font-semibold text-white mb-3 sm:mb-4 flex items-center gap-2">
           <User className="w-4 h-4 text-brand-400" />
           Profile
         </h2>
@@ -278,7 +278,7 @@ export default function SettingsPage() {
           <div>
             <label className="input-label">Email address</label>
             <div className="flex items-center gap-2">
-              <input type="email" className="input-field" value={user?.email || ''} readOnly disabled />
+              <input type="email" className="input-field truncate" value={user?.email || ''} readOnly disabled />
               {user?.is_email_verified
                 ? <span title="Verified"><CheckCircle className="w-5 h-5 text-brand-400 flex-shrink-0" /></span>
                 : <span title="Unverified"><XCircle className="w-5 h-5 text-red-400 flex-shrink-0" /></span>}
@@ -287,13 +287,13 @@ export default function SettingsPage() {
           <div>
             <label className="input-label">Mobile number</label>
             <div className="flex items-center gap-2">
-              <input type="tel" className="input-field" value={user?.phone || 'Not set'} readOnly disabled />
+              <input type="tel" className="input-field truncate" value={user?.phone || 'Not set'} readOnly disabled />
               {user?.is_phone_verified
                 ? <span title="Verified"><CheckCircle className="w-5 h-5 text-brand-400 flex-shrink-0" /></span>
                 : <span title="Unverified"><XCircle className="w-5 h-5 text-red-400 flex-shrink-0" /></span>}
             </div>
           </div>
-          <button type="submit" disabled={profileSaving} className="btn-primary py-2.5 px-6 text-sm flex items-center gap-2">
+          <button type="submit" disabled={profileSaving} className="btn-primary w-full sm:w-auto py-2.5 px-6 text-sm flex items-center justify-center gap-2">
             {profileSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save Profile
           </button>
@@ -301,34 +301,34 @@ export default function SettingsPage() {
       </div>
 
       {/* Saved Locations */}
-      <div className="glass-card p-5">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold text-white flex items-center gap-2">
+      <div className="glass-card p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+          <h2 className="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
             <MapPin className="w-4 h-4 text-brand-400" />
             Saved Locations
           </h2>
           <button
             onClick={handleUseGPSLocation}
             disabled={gpsLoading}
-            className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5"
+            className="btn-secondary text-xs py-1.5 px-3 flex items-center justify-center gap-1.5 self-start sm:self-auto"
           >
             {gpsLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Navigation className="w-3.5 h-3.5 text-brand-400" />}
             {gpsLoading ? 'Detecting GPS…' : 'Use Current GPS'}
           </button>
         </div>
         {locations.length === 0 ? (
-          <p className="text-slate-500 text-sm">
+          <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
             No saved locations. Grant GPS permission on the dashboard or the system will use your GPS coordinates.
           </p>
         ) : (
           <div className="space-y-2">
             {locations.map(loc => (
-              <div key={loc.id} className="flex items-center justify-between gap-3 p-3 bg-white/5 rounded-xl">
+              <div key={loc.id} className="flex items-center justify-between gap-3 p-2.5 sm:p-3 bg-white/5 rounded-xl">
                 <div className="flex items-center gap-2 min-w-0">
                   <MapPin className="w-4 h-4 text-slate-500 flex-shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{loc.display_name || loc.name}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs sm:text-sm font-medium text-white truncate">{loc.display_name || loc.name}</p>
+                    <p className="text-[11px] sm:text-xs text-slate-500 truncate">
                       {loc.latitude.toFixed(4)}, {loc.longitude.toFixed(4)}
                       {loc.is_primary && ' · Primary'}
                     </p>
@@ -336,7 +336,7 @@ export default function SettingsPage() {
                 </div>
                 <button
                   onClick={() => deleteLocation(loc.id)}
-                  className="text-slate-500 hover:text-red-400 transition-colors p-1"
+                  className="text-slate-500 hover:text-red-400 transition-colors p-1.5 flex-shrink-0"
                   aria-label={`Remove ${loc.name}`}
                 >
                   <Trash2 className="w-4 h-4" />
@@ -348,25 +348,25 @@ export default function SettingsPage() {
       </div>
 
       {/* Monitoring preferences */}
-      <div className="glass-card p-5">
-        <h2 className="font-semibold text-white mb-4 flex items-center gap-2">
+      <div className="glass-card p-4 sm:p-5">
+        <h2 className="text-sm sm:text-base font-semibold text-white mb-4 flex items-center gap-2">
           <Bell className="w-4 h-4 text-brand-400" />
           Monitoring & Alerts
         </h2>
 
-        <div className="space-y-5">
+        <div className="space-y-4 sm:space-y-5">
           {/* Enable/disable toggle */}
-          <div className="flex items-center justify-between">
+          <div className="flex items-start sm:items-center justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-white">Server-side Monitoring</p>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
                 Checks air quality on a schedule and sends alerts. Runs even when you're not in the app.
               </p>
             </div>
             <button
               onClick={() => setMonPref(p => ({ ...p, is_enabled: !p.is_enabled }))}
               className={clsx(
-                'relative w-12 h-6 rounded-full transition-colors focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-navy-900',
+                'relative w-12 h-6 flex-shrink-0 rounded-full transition-colors focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-navy-900',
                 monPref.is_enabled ? 'bg-brand-500' : 'bg-white/10'
               )}
               role="switch"
@@ -435,14 +435,14 @@ export default function SettingsPage() {
           <div>
             <label className="input-label">Notification Channels</label>
             <div className="space-y-3">
-              <label className="flex items-center justify-between p-3 bg-white/5 rounded-xl cursor-pointer group">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-blue-500/10 rounded-lg flex items-center justify-center">
+              <label className="flex items-start sm:items-center justify-between gap-3 p-3 bg-white/5 rounded-xl cursor-pointer group">
+                <div className="flex items-start sm:items-center gap-3">
+                  <div className="w-8 h-8 bg-blue-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0">
                     <Bell className="w-4 h-4 text-blue-400" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-white">Email Alerts & Reports</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs sm:text-sm font-medium text-white">Email Alerts & Reports</p>
+                    <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
                       {settings?.email_configured ? 'SMTP Active (Gmail delivery configured)' : '⚠️ Email provider not configured'}
                     </p>
                   </div>
@@ -451,7 +451,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={monPref.notify_email}
                   onChange={e => setMonPref(p => ({ ...p, notify_email: e.target.checked }))}
-                  className="accent-brand-500 w-4 h-4"
+                  className="accent-brand-500 w-4 h-4 flex-shrink-0 mt-1 sm:mt-0"
                   disabled={!settings?.email_configured}
                 />
               </label>
@@ -459,7 +459,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Quiet hours */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="input-label">Quiet Hours Start</label>
               <input
@@ -479,7 +479,7 @@ export default function SettingsPage() {
               />
             </div>
           </div>
-          <p className="text-xs text-slate-600 -mt-3">
+          <p className="text-xs text-slate-600 -mt-2">
             No alerts will be sent during quiet hours.
           </p>
 
@@ -487,7 +487,7 @@ export default function SettingsPage() {
           <button
             onClick={saveMonitoring}
             disabled={savingMonitoring}
-            className="btn-primary py-2.5 px-6 text-sm flex items-center gap-2"
+            className="btn-primary w-full sm:w-auto py-2.5 px-6 text-sm flex items-center justify-center gap-2"
           >
             {savingMonitoring ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save Changes
@@ -496,28 +496,28 @@ export default function SettingsPage() {
       </div>
 
       {/* Account security */}
-      <div className="glass-card p-5">
-        <h2 className="font-semibold text-white mb-4 flex items-center gap-2">
+      <div className="glass-card p-4 sm:p-5">
+        <h2 className="text-sm sm:text-base font-semibold text-white mb-4 flex items-center gap-2">
           <Shield className="w-4 h-4 text-brand-400" />
           Account & Security
         </h2>
         <div className="space-y-3">
-          <div className="flex items-center justify-between p-3 bg-white/5 rounded-xl">
+          <div className="flex items-center justify-between gap-3 p-3 bg-white/5 rounded-xl">
             <div>
-              <p className="text-sm font-medium text-white">Password</p>
-              <p className="text-xs text-slate-500">Change your login password</p>
+              <p className="text-xs sm:text-sm font-medium text-white">Password</p>
+              <p className="text-[11px] sm:text-xs text-slate-500">Change your login password</p>
             </div>
-            <button className="btn-secondary text-xs py-1.5 px-3">Change</button>
+            <button className="btn-secondary text-xs py-1.5 px-3 flex-shrink-0">Change</button>
           </div>
-          <div className="p-4 bg-red-500/5 border border-red-500/10 rounded-xl">
-            <p className="text-sm font-medium text-red-400 mb-1">Danger Zone</p>
-            <p className="text-xs text-slate-500 mb-3">
+          <div className="p-3.5 sm:p-4 bg-red-500/5 border border-red-500/10 rounded-xl">
+            <p className="text-xs sm:text-sm font-medium text-red-400 mb-1">Danger Zone</p>
+            <p className="text-[11px] sm:text-xs text-slate-500 mb-3 leading-relaxed">
               Permanently delete your account and all associated data. This action cannot be undone.
             </p>
             <button
               onClick={handleDeleteAccount}
               disabled={deletingAccount}
-              className="btn-danger text-sm py-2 px-4 flex items-center gap-2"
+              className="btn-danger w-full sm:w-auto text-xs sm:text-sm py-2 px-4 flex items-center justify-center gap-2"
             >
               {deletingAccount ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
               Delete Account

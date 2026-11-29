@@ -94,47 +94,47 @@ export default function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-20 pb-32 px-4">
+      <section className="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-32 px-4">
         <div className="absolute inset-0 bg-gradient-radial from-brand-500/5 via-transparent to-transparent" />
         <div className="max-w-4xl mx-auto text-center relative">
-          <div className="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-1.5 text-brand-400 text-sm font-medium mb-8">
+          <div className="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-3.5 sm:px-4 py-1.5 text-brand-400 text-xs sm:text-sm font-medium mb-6 sm:mb-8">
             <Wind className="w-3.5 h-3.5" />
             Urban Air Quality Intelligence Platform
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-4 sm:mb-6 leading-tight">
             Your Personal{' '}
             <span className="text-gradient">Shield Against</span>
             {' '}Air Pollution
           </h1>
 
-          <p className="text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-lg md:text-xl text-slate-400 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed">
             Monitor real air quality data, receive proactive email and SMS alerts,
             and make better decisions about outdoor activities. AIRGUARD doesn't just
             report pollution — it helps you respond to it.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link
               to="/auth/register"
-              className="btn-primary text-base py-4 px-8 flex items-center justify-center gap-2"
+              className="btn-primary text-sm sm:text-base py-3 sm:py-4 px-6 sm:px-8 flex items-center justify-center gap-2"
             >
               Start Monitoring Free
               <ChevronRight className="w-5 h-5" />
             </Link>
             <Link
               to="/auth/login"
-              className="btn-secondary text-base py-4 px-8"
+              className="btn-secondary text-sm sm:text-base py-3 sm:py-4 px-6 sm:px-8"
             >
               Sign In
             </Link>
           </div>
 
-          <div className="mt-10 flex items-center justify-center gap-6 text-sm text-slate-500">
+          <div className="mt-8 sm:mt-10 grid grid-cols-2 sm:flex sm:items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-500">
             {['Live AQI Monitoring', 'Email & SMS Alerts', 'Offline Support', 'Privacy First'].map((f) => (
-              <div key={f} className="flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-brand-500" />
-                {f}
+              <div key={f} className="flex items-center justify-center sm:justify-start gap-1.5">
+                <Check className="w-3.5 h-3.5 text-brand-500 flex-shrink-0" />
+                <span>{f}</span>
               </div>
             ))}
           </div>
@@ -142,9 +142,9 @@ export default function LandingPage() {
       </section>
 
       {/* Data Transparency Note */}
-      <section className="py-8 px-4 bg-amber-500/5 border-y border-amber-500/10">
+      <section className="py-6 sm:py-8 px-4 bg-amber-500/5 border-y border-amber-500/10">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-amber-400/80 text-sm">
+          <p className="text-amber-400/80 text-xs sm:text-sm leading-relaxed">
             <AlertTriangle className="inline w-4 h-4 mr-1.5 align-middle" />
             <strong>Data Transparency:</strong> Every AQI value shown originates from a real external data provider.
             No values are fabricated or hardcoded. Source, timestamp, and freshness are always visible.
@@ -153,24 +153,24 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-24 px-4">
+      <section id="features" className="py-12 sm:py-20 md:py-24 px-4">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-3 sm:mb-4">
             Everything You Need to Breathe Safer
           </h2>
-          <p className="text-slate-400 text-center mb-16 max-w-2xl mx-auto">
+          <p className="text-slate-400 text-xs sm:text-base text-center mb-10 sm:mb-16 max-w-2xl mx-auto">
             Built with real integrations, genuine data, and honest error states.
             No fake dashboards. No decorative buttons.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {FEATURES.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="glass-card p-6 hover:border-brand-500/20 transition-colors">
+              <div key={title} className="glass-card p-5 sm:p-6 hover:border-brand-500/20 transition-colors">
                 <div className="w-10 h-10 bg-brand-500/10 rounded-xl flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5 text-brand-400" />
                 </div>
-                <h3 className="font-semibold text-white mb-2">{title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{description}</p>
+                <h3 className="font-semibold text-white mb-2 text-base sm:text-lg">{title}</h3>
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{description}</p>
               </div>
             ))}
           </div>
@@ -178,20 +178,20 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-24 px-4 bg-navy-900/50">
+      <section id="how-it-works" className="py-12 sm:py-20 md:py-24 px-4 bg-navy-900/50">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-10 sm:mb-16">
             Up and Running in Minutes
           </h2>
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {STEPS.map(({ step, title, desc }) => (
-              <div key={step} className="flex gap-6">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 font-bold">
+              <div key={step} className="flex gap-4 sm:gap-6">
+                <div className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 font-bold text-sm sm:text-base">
                   {step}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-white mb-1">{title}</h3>
-                  <p className="text-slate-400 text-sm">{desc}</p>
+                  <h3 className="font-semibold text-white mb-1 text-sm sm:text-base">{title}</h3>
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{desc}</p>
                 </div>
               </div>
             ))}
@@ -200,48 +200,48 @@ export default function LandingPage() {
       </section>
 
       {/* AQI Scale */}
-      <section id="aqi-scale" className="py-24 px-4">
+      <section id="aqi-scale" className="py-12 sm:py-20 md:py-24 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-3 sm:mb-4">
             Indian AQI Scale (CPCB)
           </h2>
-          <p className="text-slate-400 text-center mb-12 text-sm">
+          <p className="text-slate-400 text-center mb-8 sm:mb-12 text-xs sm:text-sm">
             AIRGUARD uses the official Central Pollution Control Board (CPCB) AQI framework for India.
             Categories are applied only when data is from a compatible index system.
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
             {AQI_SCALE.map(({ range, label, color }) => (
               <div
                 key={label}
-                className="glass-card p-4 flex items-start gap-3"
+                className="glass-card p-3 sm:p-4 flex items-start gap-2.5 sm:gap-3"
               >
                 <div
-                  className="w-3 h-3 rounded-full flex-shrink-0 mt-0.5"
+                  className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full flex-shrink-0 mt-1"
                   style={{ backgroundColor: color }}
                   aria-hidden="true"
                 />
-                <div>
-                  <div className="font-mono text-xs text-slate-500 mb-0.5">{range}</div>
-                  <div className="font-medium text-sm" style={{ color }}>{label}</div>
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] sm:text-xs text-slate-500 mb-0.5">{range}</div>
+                  <div className="font-medium text-xs sm:text-sm truncate" style={{ color }}>{label}</div>
                 </div>
               </div>
             ))}
           </div>
-          <p className="text-center text-xs text-slate-600 mt-6">
+          <p className="text-center text-[11px] sm:text-xs text-slate-600 mt-6">
             Source: Central Pollution Control Board (CPCB), India
           </p>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-4 text-center">
-        <div className="max-w-2xl mx-auto glass-card p-12 border-brand-500/10">
-          <Leaf className="w-12 h-12 text-brand-400 mx-auto mb-4" />
-          <h2 className="text-3xl font-bold mb-4">Start Breathing Smarter Today</h2>
-          <p className="text-slate-400 mb-8">
+      <section className="py-12 sm:py-20 md:py-24 px-4 text-center">
+        <div className="max-w-2xl mx-auto glass-card p-6 sm:p-12 border-brand-500/10">
+          <Leaf className="w-10 h-10 sm:w-12 sm:h-12 text-brand-400 mx-auto mb-4" />
+          <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Start Breathing Smarter Today</h2>
+          <p className="text-slate-400 text-xs sm:text-base mb-6 sm:mb-8 leading-relaxed">
             Join AIRGUARD and get real-time air quality monitoring, alerts, and health guidance for your city.
           </p>
-          <Link to="/auth/register" className="btn-primary text-base py-4 px-10 inline-flex items-center gap-2">
+          <Link to="/auth/register" className="btn-primary text-sm sm:text-base py-3 sm:py-4 px-6 sm:px-10 inline-flex items-center justify-center gap-2 w-full sm:w-auto">
             Create Free Account
             <ChevronRight className="w-5 h-5" />
           </Link>

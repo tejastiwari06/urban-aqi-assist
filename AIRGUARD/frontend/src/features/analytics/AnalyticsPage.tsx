@@ -172,22 +172,22 @@ export default function AnalyticsPage() {
   const hasData = chartData.length > 0
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
+    <div className="p-3 sm:p-4 md:p-6 space-y-4 sm:space-y-6 max-w-7xl mx-auto animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Analytics & Trends</h1>
-          <p className="text-slate-400 text-sm mt-1">Historical air quality data from your monitoring locations</p>
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">Analytics & Trends</h1>
+          <p className="text-slate-400 text-xs sm:text-sm mt-0.5 sm:mt-1">Historical air quality data from your monitoring locations</p>
         </div>
 
         {/* Controls */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
           {/* Location selector */}
           {locations && locations.length > 0 && (
             <select
               value={selectedLocationId ?? ''}
               onChange={(e) => setSelectedLocationId(e.target.value || null)}
-              className="input-field text-sm py-2 min-w-[160px]"
+              className="input-field text-xs sm:text-sm py-1.5 sm:py-2 w-full sm:w-auto min-w-[140px]"
               aria-label="Select location"
             >
               {locations.map((loc) => (
@@ -199,12 +199,12 @@ export default function AnalyticsPage() {
           )}
 
           {/* Time range */}
-          <div className="flex gap-1 glass-card rounded-xl p-1">
+          <div className="flex gap-1 glass-card rounded-xl p-1 overflow-x-auto max-w-full">
             {(Object.keys(TIME_RANGE_LABELS) as TimeRange[]).map((range) => (
               <button
                 key={range}
                 onClick={() => setTimeRange(range)}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all shrink-0 ${
                   timeRange === range
                     ? 'bg-brand-600 text-white shadow'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -219,11 +219,11 @@ export default function AnalyticsPage() {
 
       {/* Provider notice */}
       {historyData?.provider && (
-        <div className="flex items-start gap-2 glass-card rounded-xl px-4 py-3">
+        <div className="flex items-start gap-2 glass-card rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-xs text-slate-400">
           <Info className="h-4 w-4 text-brand-400 mt-0.5 shrink-0" />
-          <p className="text-xs text-slate-400">
+          <p className="leading-relaxed">
             Data source: <span className="text-slate-200 font-medium">{historyData.provider}</span>
-            {historyData.is_model_based && ' (model-based forecast, not direct monitoring station observations)'}
+            {historyData.is_model_based && ' (model-based estimates)'}
             {' · '}
             <span className="text-slate-200 font-medium">{historyData.aqi_index ?? 'AQI'}</span> index
           </p>
@@ -231,7 +231,7 @@ export default function AnalyticsPage() {
       )}
 
       {/* Stats cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
         <StatsCard
           label="Average AQI"
           value={avgAqi}
@@ -281,13 +281,13 @@ export default function AnalyticsPage() {
 
       {/* AQI Trend Chart */}
       {!isLoading && hasData && (
-        <div className="glass-card rounded-xl p-6">
-          <h2 className="text-base font-semibold text-white mb-1">AQI Trend — {TIME_RANGE_LABELS[timeRange]}</h2>
+        <div className="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-6 min-w-0 overflow-hidden">
+          <h2 className="text-sm sm:text-base font-semibold text-white mb-1">AQI Trend — {TIME_RANGE_LABELS[timeRange]}</h2>
           {selectedLocation && (
-            <p className="text-xs text-slate-400 mb-4">{selectedLocation.name}</p>
+            <p className="text-xs text-slate-400 mb-3 sm:mb-4 truncate">{selectedLocation.name}</p>
           )}
-          <ResponsiveContainer width="100%" height={260}>
-            <AreaChart data={chartData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
+          <ResponsiveContainer width="100%" height={240}>
+            <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -25, bottom: 5 }}>
               <defs>
                 <linearGradient id="aqiGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#22c55e" stopOpacity={0.3} />
@@ -334,10 +334,10 @@ export default function AnalyticsPage() {
 
       {/* Pollutant Chart */}
       {!isLoading && hasData && (
-        <div className="glass-card rounded-xl p-6">
-          <h2 className="text-base font-semibold text-white mb-4">Pollutant Concentrations (µg/m³)</h2>
+        <div className="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-6 min-w-0 overflow-hidden">
+          <h2 className="text-sm sm:text-base font-semibold text-white mb-3 sm:mb-4">Pollutant Concentrations (µg/m³)</h2>
           <ResponsiveContainer width="100%" height={220}>
-            <LineChart data={chartData} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
+            <LineChart data={chartData} margin={{ top: 5, right: 10, left: -25, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
               <XAxis
                 dataKey="time"

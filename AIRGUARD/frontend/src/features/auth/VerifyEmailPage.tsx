@@ -33,7 +33,7 @@ function OTPInput({
   }
 
   return (
-    <div className="flex gap-3 justify-center" role="group" aria-label="6-digit OTP code">
+    <div className="flex gap-1.5 sm:gap-3 justify-center" role="group" aria-label="6-digit OTP code">
       {[0,1,2,3,4,5].map(i => (
         <input
           key={i}
@@ -47,7 +47,7 @@ function OTPInput({
           disabled={disabled}
           aria-label={`Digit ${i + 1} of 6`}
           className={clsx(
-            'w-12 h-14 text-center text-xl font-bold rounded-xl border transition-all',
+            'w-10 h-12 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold rounded-lg sm:rounded-xl border transition-all',
             'bg-white/5 text-white focus:outline-none',
             value[i]
               ? 'border-brand-500 bg-brand-500/10'
@@ -117,27 +117,27 @@ export default function VerifyEmailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-navy-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-navy-950 flex items-center justify-center px-3 sm:px-4 py-8 sm:py-16">
       <div className="w-full max-w-sm">
-        <Link to="/" className="flex items-center gap-2 mb-10 w-fit">
+        <Link to="/" className="flex items-center gap-2 mb-8 sm:mb-10 w-fit">
           <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center">
             <Leaf className="w-4 h-4 text-white" strokeWidth={2.5} />
           </div>
           <span className="text-lg font-bold">AIRGUARD</span>
         </Link>
 
-        <div className="glass-card p-8">
-          <div className="text-center mb-8">
-            <div className="w-14 h-14 bg-brand-500/10 border border-brand-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <div className="glass-card p-5 sm:p-8">
+          <div className="text-center mb-6 sm:mb-8">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-brand-500/10 border border-brand-500/20 rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4">
               {success
-                ? <CheckCircle className="w-7 h-7 text-brand-400" />
-                : <Mail className="w-7 h-7 text-brand-400" />
+                ? <CheckCircle className="w-6 h-6 sm:w-7 sm:h-7 text-brand-400" />
+                : <Mail className="w-6 h-6 sm:w-7 sm:h-7 text-brand-400" />
               }
             </div>
-            <h1 className="text-xl font-bold text-white mb-2">
+            <h1 className="text-lg sm:text-xl font-bold text-white mb-2">
               {success ? 'Email Verified!' : 'Check Your Email'}
             </h1>
-            <p className="text-slate-400 text-sm">
+            <p className="text-slate-400 text-xs sm:text-sm">
               {success
                 ? 'Moving you to phone verification…'
                 : 'Enter the 6-digit code sent to your email address.'

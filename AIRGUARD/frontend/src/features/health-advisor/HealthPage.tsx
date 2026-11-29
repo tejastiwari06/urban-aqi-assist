@@ -34,33 +34,33 @@ function getHealthAdvice(aqi: number, category: string): AdviceSection[] {
       color: isSafe ? okColor : (isModerate ? warnColor : severeColor),
       items: isSafe
         ? [
-            'Safe for all outdoor activities, workouts, and sports.',
-            'Children, elderly, and active adults can exercise freely.',
-            'Ideal conditions for outdoor runs and ventilation.',
-          ]
+          'Safe for all outdoor activities, workouts, and sports.',
+          'Children, elderly, and active adults can exercise freely.',
+          'Ideal conditions for outdoor runs and ventilation.',
+        ]
         : isModerate
-        ? [
+          ? [
             'Sensitive individuals (asthma, heart/lung conditions) should reduce prolonged outdoor exertion.',
             'General population can continue outdoor activities with scheduled rest periods.',
             'Avoid heavy exercise near high-traffic roadways.',
           ]
-        : isUnhealthy
-        ? [
-            'Everyone should avoid prolonged or heavy outdoor physical exertion.',
-            'Sensitive groups should stay indoors and reschedule outdoor events.',
-            'Replace outdoor running with indoor treadmill or low-intensity workouts.',
-          ]
-        : isVeryUnhealthy
-        ? [
-            'Health Alert: Serious effects possible for the entire population.',
-            'Avoid all outdoor physical activity; remain indoors.',
-            'Children, pregnant individuals, and elderly must avoid going outdoors.',
-          ]
-        : [
-            'Health Emergency: High danger of severe respiratory irritation.',
-            'Do not step outside under any circumstances.',
-            'All outdoor work and physical activities must be stopped.',
-          ],
+          : isUnhealthy
+            ? [
+              'Everyone should avoid prolonged or heavy outdoor physical exertion.',
+              'Sensitive groups should stay indoors and reschedule outdoor events.',
+              'Replace outdoor running with indoor treadmill or low-intensity workouts.',
+            ]
+            : isVeryUnhealthy
+              ? [
+                'Health Alert: Serious effects possible for the entire population.',
+                'Avoid all outdoor physical activity; remain indoors.',
+                'Children, pregnant individuals, and elderly must avoid going outdoors.',
+              ]
+              : [
+                'Health Emergency: High danger of severe respiratory irritation.',
+                'Do not step outside under any circumstances.',
+                'All outdoor work and physical activities must be stopped.',
+              ],
     },
     {
       icon: Shield,
@@ -68,15 +68,15 @@ function getHealthAdvice(aqi: number, category: string): AdviceSection[] {
       color: isSafe ? okColor : (isModerate ? warnColor : severeColor),
       items: isSafe
         ? [
-            'No mask required for general population.',
-            'Standard air quality is clear and uninhibited.',
-          ]
+          'No mask required for general population.',
+          'Standard air quality is clear and uninhibited.',
+        ]
         : isModerate
-        ? [
+          ? [
             'Consider carrying an N95/FFP2 mask if commuting through heavy smog or traffic.',
             'Cloth or simple surgical masks offer limited protection against fine PM2.5 particulates.',
           ]
-        : [
+          : [
             'Certified N95, KN95, or FFP2 respirator mask is strongly recommended outdoors.',
             'Ensure airtight facial seal with no gaps around the nose and jawline.',
             'Replace disposable masks once damp or when breathing resistance increases.',
@@ -90,15 +90,15 @@ function getHealthAdvice(aqi: number, category: string): AdviceSection[] {
       color: isSafe ? okColor : (isModerate ? warnColor : severeColor),
       items: isSafe
         ? [
-            'Open windows freely for natural ventilation and fresh airflow.',
-            'Indoor air filtration is optional.',
-          ]
+          'Open windows freely for natural ventilation and fresh airflow.',
+          'Indoor air filtration is optional.',
+        ]
         : isModerate
-        ? [
+          ? [
             'Keep windows closed during morning rush hours and evening inversions.',
             'Run indoor air purifiers on auto/medium mode.',
           ]
-        : [
+          : [
             'Keep all windows and exterior doors tightly closed.',
             'Operate true HEPA air purifiers continuously in bedrooms and living rooms.',
             'Avoid burning candles, incense, or high-heat frying that generates indoor particulate smoke.',
@@ -114,24 +114,24 @@ function getHealthAdvice(aqi: number, category: string): AdviceSection[] {
       color: isSafe ? okColor : severeColor,
       items: isSafe
         ? [
-            'Low risk of air-pollution related respiratory symptoms.',
-            'Asthma patients should continue standard maintenance medication.',
-          ]
+          'Low risk of air-pollution related respiratory symptoms.',
+          'Asthma patients should continue standard maintenance medication.',
+        ]
         : isModerate
-        ? [
+          ? [
             'Asthma and COPD patients should keep quick-relief rescue inhalers on hand.',
             'Watch for coughing, wheezing, throat irritation, or unusual fatigue.',
           ]
-        : isUnhealthy
-        ? [
-            'High health risk for people with heart disease, asthma, or lung illness.',
-            'Remain indoors inside clean-air filtered rooms.',
-            'Consult your physician if experiencing persistent shortness of breath.',
-          ]
-        : [
-            'Severe health hazard: Seek immediate medical care if experiencing chest tightness or breathing distress.',
-            'Do not hesitate to contact emergency medical services if symptoms escalate.',
-          ],
+          : isUnhealthy
+            ? [
+              'High health risk for people with heart disease, asthma, or lung illness.',
+              'Remain indoors inside clean-air filtered rooms.',
+              'Consult your physician if experiencing persistent shortness of breath.',
+            ]
+            : [
+              'Severe health hazard: Seek immediate medical care if experiencing chest tightness or breathing distress.',
+              'Do not hesitate to contact emergency medical services if symptoms escalate.',
+            ],
     },
     {
       icon: Eye,
@@ -140,10 +140,10 @@ function getHealthAdvice(aqi: number, category: string): AdviceSection[] {
       items: isSafe
         ? ['No special eye or skin precautions necessary.']
         : [
-            'Rinse eyes with clean lukewarm water or preservative-free saline drops if stinging occurs.',
-            'Stay well-hydrated to keep mucous membranes moist and clear inhaled particulates.',
-            'Wash face and hands thoroughly upon returning from outside.',
-          ],
+          'Rinse eyes with clean lukewarm water or preservative-free saline drops if stinging occurs.',
+          'Stay well-hydrated to keep mucous membranes moist and clear inhaled particulates.',
+          'Wash face and hands thoroughly upon returning from outside.',
+        ],
     },
   ]
 }
@@ -218,27 +218,27 @@ export default function HealthPage() {
   const cat = aqiValue != null ? getAQICategory(aqiValue, aqi?.aqi_index_system) : null
 
   return (
-    <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-6 animate-fade-in">
+    <div className="p-3 sm:p-4 md:p-6 max-w-4xl mx-auto space-y-4 sm:space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Heart className="w-6 h-6 text-brand-400" />
-            Health Advisor
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-white flex items-center gap-2 tracking-tight">
+            <Heart className="w-5 h-5 sm:w-6 sm:h-6 text-brand-400 flex-shrink-0" />
+            <span>Health Advisor</span>
           </h1>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-slate-400 text-xs sm:text-sm mt-0.5 sm:mt-1">
             Clinical and environmental health precautions tailored to current air conditions
           </p>
         </div>
 
         {/* Location Selector */}
         {locations.length > 0 && (
-          <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-slate-400" />
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <MapPin className="w-4 h-4 text-slate-400 flex-shrink-0" />
             <select
               value={activeLoc?.id || ''}
               onChange={e => setSelectedLocationId(e.target.value)}
-              className="input-field text-sm py-1.5"
+              className="input-field text-xs sm:text-sm py-1.5 w-full sm:w-auto min-w-[150px]"
             >
               {locations.map(l => (
                 <option key={l.id} value={l.id}>
@@ -251,9 +251,9 @@ export default function HealthPage() {
       </div>
 
       {/* Medical Disclaimer Banner */}
-      <div className="flex items-start gap-2.5 p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-300">
+      <div className="flex items-start gap-2.5 p-3 sm:p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-[11px] sm:text-xs text-amber-300">
         <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-amber-400" />
-        <span>
+        <span className="leading-relaxed">
           <strong>Medical Notice:</strong> Recommendations are synthesized from WHO, US-EPA, and CPCB environmental health guidelines for the general population. Individuals with chronic medical conditions should adhere to their personal medical treatment plan.
         </span>
       </div>
@@ -269,23 +269,23 @@ export default function HealthPage() {
           ))}
         </div>
       ) : !activeLoc ? (
-        <div className="glass-card p-12 text-center">
-          <Leaf className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-          <h3 className="text-white font-semibold mb-2">No Monitored Location Found</h3>
-          <p className="text-slate-400 text-sm mb-6 max-w-sm mx-auto">
+        <div className="glass-card p-8 sm:p-12 text-center">
+          <Leaf className="w-10 h-10 sm:w-12 sm:h-12 text-slate-600 mx-auto mb-4" />
+          <h3 className="text-white font-semibold mb-2 text-base sm:text-lg">No Monitored Location Found</h3>
+          <p className="text-slate-400 text-xs sm:text-sm mb-6 max-w-sm mx-auto">
             Enable location access or set a location in Settings to view personalized health guidance.
           </p>
-          <button onClick={requestGPS} disabled={gpsLoading} className="btn-primary py-2 px-5 text-sm inline-flex items-center gap-2">
+          <button onClick={requestGPS} disabled={gpsLoading} className="btn-primary py-2 px-5 text-xs sm:text-sm inline-flex items-center gap-2">
             {gpsLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Navigation className="w-4 h-4" />}
-            {gpsLoading ? 'Detecting Location…' : 'Use My GPS Location'}
+            <span>{gpsLoading ? 'Detecting Location…' : 'Use My GPS Location'}</span>
           </button>
         </div>
       ) : (
         <>
           {/* Current AQI context banner */}
-          <div className="glass-card p-6 flex flex-col sm:flex-row items-center gap-5">
+          <div className="glass-card p-4 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start md:items-center gap-4 sm:gap-5">
             <div
-              className="w-20 h-20 rounded-2xl flex flex-col items-center justify-center text-3xl font-black border-2 shadow-inner"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl flex flex-col items-center justify-center text-2xl sm:text-3xl font-black border-2 shadow-inner shrink-0"
               style={{
                 borderColor: cat?.color || '#888',
                 color: cat?.color || 'white',
@@ -293,23 +293,23 @@ export default function HealthPage() {
               }}
             >
               <span>{aqiValue ?? '—'}</span>
-              <span className="text-[10px] font-semibold text-slate-400 tracking-wider">AQI</span>
+              <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 tracking-wider">AQI</span>
             </div>
-            <div className="text-center sm:text-left flex-1">
-              <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
-                <MapPin className="w-4 h-4 text-brand-400" />
-                <span className="text-sm font-medium text-white">{activeLoc.display_name || activeLoc.name}</span>
+            <div className="text-center sm:text-left flex-1 min-w-0">
+              <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1">
+                <MapPin className="w-3.5 h-3.5 text-brand-400 flex-shrink-0" />
+                <span className="text-xs sm:text-sm font-medium text-white truncate max-w-[260px] sm:max-w-none">{activeLoc.display_name || activeLoc.name}</span>
               </div>
-              <h2 className="text-xl font-bold" style={{ color: cat?.color || 'white' }}>
+              <h2 className="text-lg sm:text-xl font-bold" style={{ color: cat?.color || 'white' }}>
                 {category}
               </h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5">
                 Standard: {aqi?.aqi_index_system || 'US_EPA'} · {aqi?.provider_measurement_type === 'modelled' ? 'Model Forecast' : 'Station Observation'}
               </p>
             </div>
             {category && (
               <div className="shrink-0">
-                <AQIBadge category={category} aqi={aqiValue} system={aqi?.aqi_index_system} size="lg" />
+                <AQIBadge category={category} aqi={aqiValue} system={aqi?.aqi_index_system} size="md" />
               </div>
             )}
           </div>

@@ -197,31 +197,31 @@ export default function MapPage() {
   return (
     <div className="flex flex-col h-full" style={{ minHeight: 'calc(100vh - 56px)' }}>
       {/* Header */}
-      <div className="p-4 md:p-6 pb-0">
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <h1 className="text-xl font-bold text-white">Air Quality Map</h1>
-          <div className="text-xs text-slate-400 flex items-center gap-1.5">
-            <Info className="w-3.5 h-3.5 text-brand-400" />
-            Interactive real-time map with live AQI sensors & satellite feeds
+      <div className="p-3 sm:p-4 md:p-6 pb-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-3 sm:mb-4">
+          <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-white tracking-tight">Air Quality Map</h1>
+          <div className="text-[11px] sm:text-xs text-slate-400 flex items-center gap-1.5">
+            <Info className="w-3.5 h-3.5 text-brand-400 flex-shrink-0" />
+            <span className="truncate">Interactive real-time map with live AQI feeds</span>
           </div>
         </div>
 
         {/* Search bar */}
-        <div className="relative mb-4">
+        <div className="relative mb-3 sm:mb-4">
           <form onSubmit={handleSearch} className="flex gap-2">
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search city, area or landmark (e.g. Rohini Delhi, Connaught Place)…"
-                className="input-field pl-10 py-2.5"
+                className="input-field pl-9 sm:pl-10 py-2 sm:py-2.5 text-xs sm:text-sm"
               />
             </div>
-            <button type="submit" disabled={searching} className="btn-primary py-2.5 px-5 text-sm flex items-center gap-2">
+            <button type="submit" disabled={searching} className="btn-primary py-2 sm:py-2.5 px-3 sm:px-5 text-xs sm:text-sm flex items-center gap-1.5 flex-shrink-0">
               {searching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-              {searching ? 'Searching…' : 'Search'}
+              <span className="hidden sm:inline">{searching ? 'Searching…' : 'Search'}</span>
             </button>
           </form>
 
@@ -247,7 +247,7 @@ export default function MapPage() {
       </div>
 
       {/* Map container */}
-      <div className="flex-1 relative mx-4 mb-4 md:mx-6 md:mb-6 rounded-2xl overflow-hidden border border-white/[0.08]" style={{ minHeight: '480px' }}>
+      <div className="flex-1 relative mx-2 sm:mx-4 mb-2 sm:mb-4 md:mx-6 md:mb-6 rounded-xl sm:rounded-2xl overflow-hidden border border-white/[0.08] min-h-[360px] sm:min-h-[460px] h-[calc(100vh-230px)]">
         <MapContainer
           center={center}
           zoom={mapZoom}
@@ -346,13 +346,13 @@ export default function MapPage() {
         </MapContainer>
 
         {/* AQI Legend overlay */}
-        <div className="absolute bottom-4 left-4 bg-navy-900/90 backdrop-blur-sm border border-white/10 rounded-xl p-3 z-[1000]">
-          <p className="text-xs font-semibold text-slate-300 mb-2">Air Quality Scale (AQI)</p>
-          <div className="space-y-1">
+        <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 bg-navy-900/90 backdrop-blur-sm border border-white/10 rounded-xl p-2 sm:p-3 z-[1000] max-w-[145px] sm:max-w-none shadow-xl">
+          <p className="text-[10px] sm:text-xs font-semibold text-slate-300 mb-1.5">AQI Scale</p>
+          <div className="grid grid-cols-2 sm:grid-cols-1 gap-x-2 gap-y-1">
             {AQI_LEGEND.map(({ label, color }) => (
-              <div key={label} className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
-                <span className="text-xs text-slate-400">{label}</span>
+              <div key={label} className="flex items-center gap-1.5">
+                <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />
+                <span className="text-[10px] sm:text-xs text-slate-400 truncate">{label}</span>
               </div>
             ))}
           </div>
@@ -360,7 +360,7 @@ export default function MapPage() {
 
         {/* Active Search Result Floating Panel */}
         {activeSearch && activeSearch.aqi?.data && (
-          <div className="absolute top-4 left-4 bg-navy-900/95 backdrop-blur-md border border-brand-500/30 rounded-2xl p-4 shadow-2xl z-[1000] max-w-sm animate-fade-in">
+          <div className="absolute top-2 sm:top-4 left-2 right-2 sm:right-auto sm:left-4 bg-navy-900/95 backdrop-blur-md border border-brand-500/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-2xl z-[1000] max-w-sm animate-fade-in">
             <div className="flex items-start justify-between gap-3 mb-2">
               <div>
                 <span className="text-[10px] uppercase font-bold text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded-full">
