@@ -46,7 +46,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     try {
       await authApi.logout()
-    } catch {}
+    } catch {
+      // Ignore network errors on logout; clean up local state
+    }
     setAccessToken(null)
     setUser(null)
   }

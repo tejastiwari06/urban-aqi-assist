@@ -17,39 +17,39 @@ import pytest_asyncio
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.pool import StaticPool
 
 from app.database.session import Base, get_db_session
 from app.main import create_app
 
 # ---------------------------------------------------------------------------
-# Test database (SQLite in-memory)
+# Test database (SQLite in-memory with function-scoped async engine)
 # ---------------------------------------------------------------------------
-TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
-
-test_engine = create_async_engine(
-    TEST_DATABASE_URL,
-    connect_args={"check_same_thread": False},
-    echo=False,
-)
-
-TestSessionLocal = async_sessionmaker(
-    test_engine,
-    class_=AsyncSession,
-    expire_on_commit=False,
-)
-
+import app.models  # Ensure all models are registered on Base
 
 @pytest_asyncio.fixture(scope="function")
 async def db_session() -> AsyncGenerator[AsyncSession, None]:
-    """Create all tables, yield a session, then drop all tables."""
-    async with test_engine.begin() as conn:
+    """Create in-memory SQLite tables on current test loop, yield session, dispose."""
+    engine = create_async_engine(
+        "sqlite+aiosqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+        echo=False,
+    )
+    async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
-    async with TestSessionLocal() as session:
+    session_maker = async_sessionmaker(
+        engine,
+        class_=AsyncSession,
+        expire_on_commit=False,
+    )
+    async with session_maker() as session:
         yield session
 
-    async with test_engine.begin() as conn:
+    async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
+    await engine.dispose()
 
 
 # ---------------------------------------------------------------------------
@@ -64,6 +64,7 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
         yield db_session
 
     app: FastAPI = create_app()
+    app.router.lifespan_context = None
     app.dependency_overrides[get_db_session] = override_get_db
 
     async with AsyncClient(
@@ -79,12 +80,14 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
 
 @pytest.fixture(autouse=True)
 def mock_notification_providers() -> Generator[None, None, None]:
-    """Auto-mock all notification providers so tests never hit real APIs."""
+    """Auto-mock all notification providers and startup hooks so tests never hit real APIs or remote DBs."""
     with (
         patch("app.notifications.providers.ResendEmailProvider.send", new_callable=AsyncMock) as mock_resend,
         patch("app.notifications.providers.SMTPEmailProvider.send", new_callable=AsyncMock) as mock_smtp,
         patch("app.notifications.providers.MSG91SMSProvider.send", new_callable=AsyncMock) as mock_msg91,
         patch("app.notifications.providers.TwilioSMSProvider.send", new_callable=AsyncMock) as mock_twilio,
+        patch("app.main.create_db_tables", new_callable=AsyncMock),
+        patch("app.main.start_scheduler"),
     ):
         from app.notifications.providers import DeliveryResult
 

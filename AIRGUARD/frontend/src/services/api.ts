@@ -6,7 +6,7 @@ const BASE_URL = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_
 export const api = axios.create({
   baseURL: `${BASE_URL}/api/v1`,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 15000,
+  timeout: 60000, // 60s to accommodate Render free-tier cold starts
 })
 
 // Token storage in sessionStorage (persists across reloads within browser session)

@@ -198,6 +198,7 @@ export default function AppLayout() {
             <NavLink
               key={to}
               to={to}
+              aria-label={label}
               className={({ isActive }) =>
                 clsx(
                   'flex flex-col items-center justify-center w-full h-full py-1 text-[10px] transition-colors',

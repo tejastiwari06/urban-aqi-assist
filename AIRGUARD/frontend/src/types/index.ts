@@ -80,6 +80,9 @@ export interface HistoricalPoint {
   pm25?: number
   pm10?: number
   no2?: number
+  provider?: string
+  is_model_based?: boolean
+  aqi_index?: string
 }
 
 export interface HistoryResponse {
@@ -89,6 +92,8 @@ export interface HistoryResponse {
   from_time: string
   to_time: string
   total_records: number
+  is_model_based?: boolean
+  aqi_index?: string
   note?: string
 }
 

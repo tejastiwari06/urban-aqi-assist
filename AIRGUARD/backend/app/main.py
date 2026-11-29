@@ -78,7 +78,7 @@ def create_application() -> FastAPI:
     ]
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=allowed_origins if allowed_origins else ["*"],
+        allow_origins=allowed_origins if allowed_origins else [],
         allow_origin_regex=r"https://.*\.onrender\.com|http://localhost:\d+",
         allow_credentials=True,
         allow_methods=["*"],

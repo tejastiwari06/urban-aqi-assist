@@ -44,8 +44,23 @@ vi.mock('@/app/AuthContext', () => ({
     user: { id: 'test-user', full_name: 'Test User', email: 'test@example.com' },
     login: vi.fn(),
     logout: vi.fn(),
-    loading: false,
+    refreshUser: vi.fn().mockResolvedValue(undefined),
+    isLoading: false,
+    isAuthenticated: true,
   }),
+  AuthProvider: ({ children }: { children: React.ReactNode }) => children,
+}))
+
+vi.mock('../app/AuthContext', () => ({
+  useAuth: () => ({
+    user: { id: 'test-user', full_name: 'Test User', email: 'test@example.com' },
+    login: vi.fn(),
+    logout: vi.fn(),
+    refreshUser: vi.fn().mockResolvedValue(undefined),
+    isLoading: false,
+    isAuthenticated: true,
+  }),
+  AuthProvider: ({ children }: { children: React.ReactNode }) => children,
 }))
 
 // Mock geolocation
@@ -59,6 +74,8 @@ Object.defineProperty(global.navigator, 'geolocation', {
   configurable: true,
 })
 
+import { AuthProvider } from '../app/AuthContext'
+
 function Wrapper({ children }: { children: React.ReactNode }) {
   const qc = new QueryClient({
     defaultOptions: {
@@ -67,7 +84,9 @@ function Wrapper({ children }: { children: React.ReactNode }) {
   })
   return (
     <QueryClientProvider client={qc}>
-      <MemoryRouter>{children}</MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter>{children}</MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>
   )
 }

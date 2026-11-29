@@ -96,7 +96,7 @@ function LoginPage() {
                   />
                 </div>
                 {errors.email && (
-                  <p id="email-error" className="error-text">{errors.email.message}</p>
+                  <p id="email-error" className="error-text" role="alert">{errors.email.message}</p>
                 )}
               </div>
 
@@ -135,7 +135,7 @@ function LoginPage() {
                   </button>
                 </div>
                 {errors.password && (
-                  <p id="password-error" className="error-text">{errors.password.message}</p>
+                  <p id="password-error" className="error-text" role="alert">{errors.password.message}</p>
                 )}
               </div>
 

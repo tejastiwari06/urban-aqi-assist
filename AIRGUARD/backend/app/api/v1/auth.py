@@ -52,21 +52,35 @@ async def register(
     except AirGuardException as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail)
 
-    # Send verification OTPs in background
-    async def send_otps() -> None:
-        try:
-            email_otp = await svc.create_email_otp_challenge(user.id)
-            phone_otp = await svc.create_phone_otp_challenge(user.id, user.phone)
+    # Create OTP challenges within active DB session before closing
+    email_otp = await svc.create_email_otp_challenge(user.id)
+    phone_otp = await svc.create_phone_otp_challenge(user.id, user.phone) if user.phone else None
 
+    # Send verification OTPs in background (network dispatch only)
+    async def send_otps(
+        target_email: str,
+        name: str,
+        e_otp: str,
+        target_phone: Optional[str],
+        p_otp: Optional[str],
+    ) -> None:
+        try:
             notification_svc = NotificationService()
-            await notification_svc.send_email_otp(user.email, user.full_name, email_otp)
-            if user.phone:
-                await notification_svc.send_sms_otp(user.phone, phone_otp)
+            await notification_svc.send_email_otp(target_email, name, e_otp)
+            if target_phone and p_otp:
+                await notification_svc.send_sms_otp(target_phone, p_otp)
         except Exception as exc:
             import structlog
             structlog.get_logger().error("OTP send error", error=str(exc))
 
-    background_tasks.add_task(send_otps)
+    background_tasks.add_task(
+        send_otps,
+        user.email,
+        user.full_name,
+        email_otp,
+        user.phone,
+        phone_otp,
+    )
 
     return RegisterResponse(
         user_id=str(user.id),
@@ -149,8 +163,7 @@ async def resend_otp(
     elif data.phone or data.phone_number:
         p = data.phone or data.phone_number
         user = await db.scalar(select(User).where(User.phone == p))
-    else:
-        uid = uuid.uuid4()
+
     if not user:
         # Anti-enumeration: return success regardless
         return OTPResponse(

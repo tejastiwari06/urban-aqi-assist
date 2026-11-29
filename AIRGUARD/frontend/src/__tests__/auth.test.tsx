@@ -20,20 +20,16 @@ vi.mock('@/services/api', () => ({
   },
 }))
 
-// Mock AuthContext
-vi.mock('@/app/AuthContext', () => ({
-  useAuth: () => ({
-    login: vi.fn(),
-    user: null,
-    loading: false,
-  }),
-}))
+// Mock AuthContext for both alias and relative paths
+import { AuthProvider } from '../app/AuthContext'
 
 function Wrapper({ children }: { children: React.ReactNode }) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return (
     <QueryClientProvider client={qc}>
-      <MemoryRouter>{children}</MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter>{children}</MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>
   )
 }

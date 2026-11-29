@@ -45,7 +45,15 @@ function RegisterPage() {
   const onSubmit = async (data: RegisterForm) => {
     setApiError(null)
     try {
-      const resp = await authApi.register(data)
+      const resp = await authApi.register({
+        full_name: data.full_name,
+        email: data.email,
+        phone: data.phone,
+        password: data.password,
+        password_confirm: data.password_confirm,
+        consent_communications: data.consent_communications,
+        consent_alerts: data.consent_alerts,
+      })
       const { user_id } = resp.data
       toast.success('Account created! Please verify your email.')
       navigate(`/auth/verify-email?user_id=${user_id}`)
